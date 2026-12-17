@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>О нас — Türk Stili</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">TS</span><span class="logo-text">Türk Stili</span></a>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="catalog.html" class="nav-link">Каталог</a>
+        <a href="catalog.html?cat=aromas" class="nav-link">Ароматы</a>
+        <a href="catalog.html?cat=socks" class="nav-link">Носки</a>
+        <a href="about.html" class="nav-link active">О нас</a>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="icon-btn cart-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6 5 2H2"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <a href="profile.html" class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+        <button class="burger" id="burger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>О Türk Stili</h1>
+      <p>Турецкий стиль в каждом товаре</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:720px">
+      <h2 style="font-family:var(--font-display);font-size:28px;margin-bottom:16px">Наша история</h2>
+      <p style="color:var(--ink-soft);margin-bottom:16px;line-height:1.8">
+        Türk Stili — это интернет-магазин, вдохновлённый богатством турецкой культуры и ремесла.
+        Мы собрали в одном месте всё: от изысканных ароматов и парфюмерии до уютных носков с традиционными узорами,
+        одежды, домашнего текстиля и аксессуаров.
+      </p>
+      <p style="color:var(--ink-soft);margin-bottom:16px;line-height:1.8">
+        Наша цель — сделать аутентичный турецкий стиль доступным: качественные материалы,
+        продуманный дизайн и удобный сервис с личным кабинетом, корзиной и историей заказов.
+      </p>
+      <h2 style="font-family:var(--font-display);font-size:28px;margin:32px 0 16px">Что мы предлагаем</h2>
+      <ul class="features-list">
+        <li><strong>Ароматы</strong> — парфюм, масла, диффузоры</li>
+        <li><strong>Одежда</strong> — рубашки, халаты, платья, кафтаны</li>
+        <li><strong>Носки</strong> — хлопок, шерсть, наборы с орнаментами</li>
+        <li><strong>Дом</strong> — текстиль, декор, чайные наборы</li>
+        <li><strong>Аксессуары и подарки</strong> — готовые решения для себя и близких</li>
+      </ul>
+      <div style="margin-top:40px">
+        <a href="catalog.html" class="btn btn-primary">Перейти в каталог</a>
+        <a href="register.html" class="btn btn-outline" style="margin-left:12px">Создать аккаунт</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo logo-footer"><span class="logo-mark">TS</span><span class="logo-text">Türk Stili</span></div>
+        <p class="footer-desc">Интернет-магазин турецкого стиля.</p>
+      </div>
+      <div><h4>Каталог</h4><a href="catalog.html?cat=aromas">Ароматы</a><a href="catalog.html?cat=socks">Носки</a></div>
+      <div><h4>Аккаунт</h4><a href="login.html">Вход</a><a href="register.html">Регистрация</a></div>
+      <div><h4>Контакты</h4><p>support@turkstili.shop</p><p>+7 (900) 123-45-67</p></div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>© 2026 Türk Stili</p></div></div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initHeader();
+      updateCartCount();
+    });
+  </script>
+</body>
+</html>

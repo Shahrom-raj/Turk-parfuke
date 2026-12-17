@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог — Türk Stili</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">TS</span>
+        <span class="logo-text">Türk Stili</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="catalog.html" class="nav-link active">Каталог</a>
+        <a href="catalog.html?cat=aromas" class="nav-link">Ароматы</a>
+        <a href="catalog.html?cat=socks" class="nav-link">Носки</a>
+        <a href="about.html" class="nav-link">О нас</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Поиск">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <a href="cart.html" class="icon-btn cart-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6 5 2H2"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <a href="profile.html" class="icon-btn" title="Профиль">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="search-bar" id="searchBar">
+      <div class="container">
+        <input type="text" id="searchInput" placeholder="Поиск товаров..." />
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 id="catalogTitle">Каталог</h1>
+      <p>От ароматов до носков — всё в турецком стиле</p>
+    </div>
+  </section>
+
+  <div class="container catalog-layout">
+    <aside class="filters">
+      <h3>Категории</h3>
+      <div class="filter-group">
+        <label><input type="checkbox" class="filter-cat" value="aromas" /> Ароматы</label>
+        <label><input type="checkbox" class="filter-cat" value="clothing" /> Одежда</label>
+        <label><input type="checkbox" class="filter-cat" value="socks" /> Носки</label>
+        <label><input type="checkbox" class="filter-cat" value="home" /> Дом</label>
+        <label><input type="checkbox" class="filter-cat" value="accessories" /> Аксессуары</label>
+        <label><input type="checkbox" class="filter-cat" value="gifts" /> Подарки</label>
+      </div>
+      <button class="btn btn-outline btn-sm btn-block" onclick="document.querySelectorAll('.filter-cat').forEach(c=>c.checked=false); renderCatalog();">Сбросить</button>
+    </aside>
+
+    <div>
+      <div class="catalog-toolbar">
+        <span class="results-count" id="resultsCount">Найдено: 0</span>
+        <select id="sortSelect">
+          <option value="default">По умолчанию</option>
+          <option value="price-asc">Цена: по возрастанию</option>
+          <option value="price-desc">Цена: по убыванию</option>
+          <option value="name">По названию</option>
+        </select>
+      </div>
+      <div class="products-grid" id="catalogGrid"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo logo-footer"><span class="logo-mark">TS</span><span class="logo-text">Türk Stili</span></div>
+        <p class="footer-desc">Интернет-магазин турецкого стиля.</p>
+      </div>
+      <div>
+        <h4>Каталог</h4>
+        <a href="catalog.html?cat=aromas">Ароматы</a>
+        <a href="catalog.html?cat=socks">Носки</a>
+        <a href="catalog.html?cat=clothing">Одежда</a>
+      </div>
+      <div>
+        <h4>Аккаунт</h4>
+        <a href="login.html">Вход</a>
+        <a href="register.html">Регистрация</a>
+        <a href="profile.html">Профиль</a>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <p>support@turkstili.shop</p>
+        <p>+7 (900) 123-45-67</p>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>© 2026 Türk Stili</p></div></div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initHeader();
+      updateCartCount();
+      initCatalogFilters();
+      renderCatalog();
+    });
+  </script>
+</body>
+</html>
